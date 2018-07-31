@@ -1,5 +1,5 @@
 1. how to install protobuf 3.0?
-   - if your already install other versions, remove them first:
+   - if you already installed other versions, remove them first:
      `sudo apt-get autoremove libprotobuf-dev protobuf-compiler`
   
     - `sudo apt-get install autoconf automake libtool`
