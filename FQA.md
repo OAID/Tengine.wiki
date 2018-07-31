@@ -1,0 +1,17 @@
+1. how to install protobuf 3.0?
+   - if your already install other versions, remove them first:
+     `sudo apt-get autoremove libprotobuf-dev protobuf-compiler`
+  
+    - `sudo apt-get install autoconf automake libtool`
+
+    - unzip protobuf-3.0.0.zip
+      ```
+      cd protobuf-3.0.0
+      ./autogen.sh
+      ./configure
+      make
+      make install
+      ```
+    - edit `~/.profil`, add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib`,save
+    - `source ~/.profile`
+    - `protoc --version`  3.0.0
