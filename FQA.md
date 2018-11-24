@@ -13,7 +13,7 @@
 5. Q：如果我的模型有某一部分操作只出现在Tengine的CPU或GPU支持的操作列表里怎么办？     
    A：尝试使用 [异构计算](https://github.com/OAID/Tengine/wiki/GPU-CPU%E5%BC%82%E6%9E%84%E8%B0%83%E5%BA%A6%E8%B7%91MobilenetSSD)。      
    
-6. Q：为什么树莓派3B开启 **CONFIG_ARCH_ARM64=y** 编译会报错？
+6. Q：为什么树莓派3B开启 **CONFIG_ARCH_ARM64=y** 编译会报错？    
    A：虽然树莓派3B是64位的A53处理器，但由于官方的操作系统运行在aarch32模式下，所以无法正常编译和运行Tengine的64位汇编代码。    
    
 7. Q：RK3399如何查看GPU的运行频率和占用率？     
