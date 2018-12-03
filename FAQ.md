@@ -15,3 +15,6 @@
    
 6. Q：RK3399如何查看GPU的运行频率和占用率？     
    A：在终端执行`cat /sys/devices/platform/ff9a0000.gpu/devfreq/ff9a0000.gpu/load`     
+     
+7. Q：开启TF_SERIALIZER之后编译报错 *fatal error: graph.pb.h: No such file or directory*     
+   A：protobuf版本不够高，TF要求3.0.0以上的版本，安装方式参见 [如何安装 protobuf 3.0.0？](https://github.com/OAID/Tengine/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85-protobuf-3.0.0%EF%BC%9F)
