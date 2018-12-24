@@ -9,13 +9,13 @@ download source code:
 > wget https://github.com/protocolbuffers/protobuf/archive/v3.0.0.zip -O protobuf-3.0.0.zip
 
 unzip:
-> unzip protobuf-3.0.0.zip
+> unzip protobuf-3.0.0.zip       
 > cd protobuf-3.0.0
 
 configure & make:
-> ./autogen.sh
-> ./configure
-> make
+> ./autogen.sh        
+> ./configure    
+> make    
 > make install
 
 set env variable:
