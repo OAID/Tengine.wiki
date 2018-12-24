@@ -19,7 +19,7 @@ configure & make:
 > make install
 
 set env variable:
-> echo "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:/usr/local/lib" >> ~/.profile
+> echo "export LD_LIBRARY_PATH=\\$LD_LIBRARY_PATH:/usr/local/lib" >> ~/.profile
 > source ~/.profile
 
 
