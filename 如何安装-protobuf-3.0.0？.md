@@ -5,6 +5,9 @@ If you already installed other versions, remove them first:
 To install protobuf from src, you need to install:
 > sudo apt-get install autoconf automake libtool
 
+download source code:
+> wget https://github.com/protocolbuffers/protobuf/archive/v3.0.0.zip -O protobuf-3.0.0.zip
+
 unzip:
 > unzip protobuf-3.0.0.zip
 > cd protobuf-3.0.0
