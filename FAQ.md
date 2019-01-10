@@ -32,4 +32,4 @@
    ```
    int setenv(const char *envname, const char *envval, int overwrite);
    ```   
-   最后一个参数overwrite 设置为0，表示如果环境变量已有设置，则不更新; 最后一个参数非0, 参数更新   
+   `setenv`最后一个参数overwrite 设置为0，表示如果环境变量已有设置，则不更新; 最后一个参数非0, 参数更新   
