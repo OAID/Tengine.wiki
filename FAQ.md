@@ -20,13 +20,15 @@
    A：protobuf版本不够高，TF要求3.0.0以上的版本，安装方式参见 [如何安装 protobuf 3.0.0？](https://github.com/OAID/Tengine/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85-protobuf-3.0.0%EF%BC%9F)
 
 8. Q：tengine如何指定cpu核心？为什么设置 TENGINE_CPU_LIST=0 或者2 性能没差别?     
-   A：tengine通过环境变量TENGINE_CPU_LIST 来设置cpu核心。如果用的是RK3399, cpu的编号是: 0，1，2，3 为A53， 4，5 为A72, 这个信息可以通过命令`cat /proc/cpuinfo`查看。因此，设置TENGINE_CPU_LIST, 无论设置0，2 都是单A53, 性能无差别
-
-`  设置方法：`
-  
-   `1）在命令窗口直接设置`
-     `export TENGINE_CPU_LIST= 4,5  //两个A72 `
-   `2）在代码中调用`setenv`设置`
-    `setenv("TENGINE_CPU_LIST", "4,5", 1);`
-    `> int setenv(const char *envname, const char *envval, int overwrite);`
-    `最后一个参数overwrite 设置为0，表示如果环境变量已有设置，则不更新; 最后一个参数非0, 参数更新`
+   A：tengine通过环境变量TENGINE_CPU_LIST 来设置cpu核心。    
+   如果用的是RK3399, cpu的编号是: 0，1，2，3 为A53， 4，5 为A72, 这个信息可以通过命令`cat /proc/cpuinfo`查看。    
+   因此，设置TENGINE_CPU_LIST, 无论设置0，2 都是单A53, 性能无差别。    
+   设置方法：   
+   1）在命令窗口直接设置   
+   > export TENGINE_CPU_LIST= 4,5  //两个A72    
+   2）在代码中调用`setenv`设置   
+   > setenv("TENGINE_CPU_LIST", "4,5", 1);   
+   ```
+   int setenv(const char *envname, const char *envval, int overwrite);
+   ```   
+   最后一个参数overwrite 设置为0，表示如果环境变量已有设置，则不更新; 最后一个参数非0, 参数更新   
