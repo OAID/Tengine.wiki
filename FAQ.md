@@ -22,12 +22,13 @@
 8. Q：tengine如何指定cpu核心？为什么设置 TENGINE_CPU_LIST=0 或者2 性能没差别?     
    A：tengine通过环境变量TENGINE_CPU_LIST 来设置cpu核心。    
    如果用的是RK3399, cpu的编号是: 0，1，2，3 为A53， 4，5 为A72, 这个信息可以通过命令`cat /proc/cpuinfo`查看。    
-   因此，设置TENGINE_CPU_LIST, 无论设置0，2 都是单A53, 性能无差别。    
+   因此，设置TENGINE_CPU_LIST, 无论设置0，2 都是单A53, 性能无差别。   
+       
    设置方法：   
    1）在命令窗口直接设置   
-   > export TENGINE_CPU_LIST= 4,5  //两个A72    
-   2）在代码中调用`setenv`设置   
-   > setenv("TENGINE_CPU_LIST", "4,5", 1);   
+   `export TENGINE_CPU_LIST= 4,5  //两个A72`   
+   2）在代码中调用`setenv`设置    
+   `setenv("TENGINE_CPU_LIST", "4,5", 1);`   
    ```
    int setenv(const char *envname, const char *envval, int overwrite);
    ```   
