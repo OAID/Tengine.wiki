@@ -35,3 +35,5 @@
       `void set_cpu_list(const char* cpu_list_str);`           
       函数接收cpu序号的列表，用逗号作为分隔符，**注意：set_cpu_list函数必须在init_tengine之前调用才能生效。**                   
       *如：`set_cpu_list("4,5");`*          
+9. Q：执行程序时出现类似*Failed to execute on: xxx Op: xxx*报错？       
+   A：检查一下makefile.config里是不是同时注释掉了`CONFIG_ARCH_ARM64=y`和`CONFIG_ARCH_BLAS=y`，两者起码需要打开一个。对于armv8，建议打开ARM64，如果需要使用只能依赖openblas的OP（如LSTM和DeConv）则需要将BLAS一并打开；对于armv7、x86则只能打开BLAS。
