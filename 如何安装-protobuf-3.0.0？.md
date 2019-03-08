@@ -12,6 +12,27 @@ unzip:
 > unzip protobuf-3.0.0.zip       
 > cd protobuf-3.0.0
 
+because the link of google-mock is invalid now,
+edit `autogen.sh` and modify
+```bash
+if test ! -e gmock; then
+  echo "Google Mock not present.  Fetching gmock-1.7.0 from the web..."
+  curl $curlopts -O https://googlemock.googlecode.com/files/gmock-1.7.0.zip
+  unzip -q gmock-1.7.0.zip
+  rm gmock-1.7.0.zip
+  mv gmock-1.7.0 gmock
+fi
+```
+to
+```bash
+if test ! -e gmock; then
+  echo "Google Mock not present.  Fetching gmock-1.7.0 from the web..."
+  curl -o gmock-1.7.0.zip https://codeload.github.com/google/googletest/zip/release-1.7.0
+  unzip -q -d gmock gmock-1.7.0.zip
+  rm gmock-1.7.0.zip
+fi
+```
+
 configure & make:
 > ./autogen.sh        
 > ./configure    
