@@ -37,3 +37,5 @@
       *如：`set_cpu_list("4,5");`*          
 9. Q：执行程序时出现类似*Failed to execute on: xxx Op: xxx*报错？       
    A：检查一下makefile.config里是不是同时注释掉了`CONFIG_ARCH_ARM64=y`和`CONFIG_ARCH_BLAS=y`，两者起码需要打开一个。对于armv8，建议打开ARM64，如果需要使用只能依赖openblas的OP（如LSTM和DeConv）则需要将BLAS一并打开；对于armv7、x86则只能打开BLAS。
+10. Q：为什么相同的网络和相同的输入，CPU和GPU计算输出的特征向量不完全相同？      
+    A：对于浮点运算，CPU只支持FP32，而GPU往往同时支持FP16和FP32。如果为GPU设置了FP16运算精度（`export ACL_FP16=1`），那么由于计算精度的不同，CPU和GPU的运算结果就有了一些差异。
