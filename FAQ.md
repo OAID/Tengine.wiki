@@ -68,4 +68,5 @@ Tengine对caffe只支持新的input格式，解决方法：
        }
    }
    ```
-                 
+#### 12. 自定义OP后报错 *cannot find load function for operator: xxx*     
+这是因为没有在serializer上注册该OP，使得模型解析过程中找不到OP，以caffe为例可参考 [issue#89](https://github.com/OAID/Tengine/issues/89)     
