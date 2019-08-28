@@ -1,5 +1,5 @@
 #### 1. 编译example时，出现类似 *fatal error: 'tengine_c_api.h' file not found* 的错误？      
-这是编译Tengine之后没有将相关文件复制到 **core/include** 的缘故，只需要在Tengine根目录下执行`make install`即可。      
+这是编译Tengine之后没有将相关文件复制到 **core/include** 的缘故，只需要在Tengine根目录下执行`make install`即可；如果你是在编译某一个example，还需要在cmake的时候加入参数`-DTENGINE_DIR=<tengine_root>`来指定Tengine目录。      
   
 #### 2. 编译Tengine时，出现类似 *internal compiler error: Segmentation fault* 的错误？       
 通常是因为编译时开启太多的线程，尝试用`make clean`清空编译结果，用较少的线程数（即`make`命令的 **j** 参数）重新编译。     
