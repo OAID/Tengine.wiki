@@ -8,9 +8,9 @@
     Convolution、Pooling、SoftmaxOuput、Concat、BatchNorm、Dropout、Activation、minusscalar、mulscalar、elemwise_add、LeakyReLU、FullyConnected、Reshape、SwapAxis、add_n、clip、RNN、transpose        
 * [ONNX](https://github.com/OAID/Tengine/blob/master/serializer/onnx/onnx_serializer.cpp)      
     Conv、Relu、MaxPool、GlobalAveragePool、AveragePool、Concat、Dropout、Softmax、BatchNromalization、Add、Flatten、Gemm    
-      
-    
-GPU计算使用的ACL目前仅支持Input、BN、Concat、Convolution、Dropout、Eltwise、FC、Pooling、ReLu、ReLu6、Resize。   
+* GPU计算使用的ACL目前仅支持Input、BN、Concat、Convolution、Dropout、Eltwise、FC、Pooling、ReLu、ReLu6、Resize。   
+
+推荐使用[netron](https://lutzroeder.github.io/netron/)可视化网络。
     
     
 **使用PyTorch或Gluon模型：**     
