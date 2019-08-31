@@ -79,3 +79,6 @@ Tengine对caffe只支持新的input格式，解决方法：
 
 #### 14. 编译Tengine过程中报错 *te_caffe.pb.h: No such file or directory*     
 `te_caffe.pb.h`文件是在编译过程中产生的，也就是说在该错误之前应该还会有其他报错——而且这往往是protobuf带来的问题，如 *protoc: error while loading shared libraries: libprotoc.so.xx: cannot open shared object file: No such file or directory*，编译工具未找到protobuf或系统包含多个版本的protobuf导致编译工具产生混乱。
+
+#### 15. 编译example的时候报错 *CV_xxx was not declared in this scope*    
+有可能是opencv版本问题，opencv3把一些名为`CV_xxx`的常量挪到了`cv`命名空间下并且去掉了前缀`CV_`，可以尝试将代码报错的`CV_xxx`常量改为`cv::xxx`后重新编译，如`CV_FILLED`改为`cv::FILLED`
