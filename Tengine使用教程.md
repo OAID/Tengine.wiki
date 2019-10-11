@@ -11,7 +11,7 @@
         - [设置GPU FP16模式](#设置gpu-fp16模式)
         - [CPU/GPU异构计算简介](#cpugpu异构计算简介)
     - [Tengine模型格式转换](#tengine模型格式转换)
-    - [Tengine量化工具](#tengine量化工具)
+    <!-- - [Tengine量化工具](#tengine量化工具) -->
     - [Tengine多线程CPU/GPU异构调度执行MobilenetSSD](#tengine多线程CPUGPU异构调度执行MobilenetSSD)
 ## Get Started -- 执行SqueezeNet网络
 安装Tengine参照Tengine安装教程，本章节以ArmV8-linux环境源码编译Tengine为例子。
@@ -262,6 +262,7 @@ Tengine提供一个模型转换工具`convert_model_to_tm`,可将其他模型格
 * `model_file`: 模型文件 caffemodel/pb/tflite/onnx ...
 * `output_tmfile`: 输出的tengine模型文件
   
+<!--
 ## Tengine量化工具
 Tengine的量化工具是一个转换tengine模型(简称tmfile)的工具，将float32的转换为float16/int8。
 
@@ -272,6 +273,7 @@ Tengine的量化工具是一个转换tengine模型(简称tmfile)的工具，将f
 * `quant_mode`: 0为fp16, 1为int8
 * `input_tmfile` : FP32的tengine模型
 * `output_tmfile`: FP16/INT8的tengine模型
+-->
 
 ## Tengine多线程CPU/GPU异构调度执行MobilenetSSD
 
