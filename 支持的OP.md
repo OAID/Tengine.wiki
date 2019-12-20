@@ -1,14 +1,17 @@
-* [Caffe](https://github.com/OAID/Tengine/blob/master/serializer/caffe/caffe_serializer.cpp)       
-    Data、Input、Convolution、Deconvolution、Pooling、Eltwise、Softmax、Normalize、Slice、SoftmaxWithLoss、ReLU、PReLU、InnerProduct、Split、Concat、Dropout、Accuracy、BatchNorm、Scale、LRN、Permute、Flatten、PriorBox、Reshape、DetectionOuput、RPN、ROIPooling、Reorg、Region、Resize       
-* [Tensorflow](https://github.com/OAID/Tengine/blob/master/serializer/tensorflow/tf_serializer.cpp)          
-    Identity、Squeeze、AvgPool、MaxPool、Conv2D、DepthwiseConv2dNative、FusedBatchNorm、Relu6、Relu、Softmax、ConcatV2、Add、Sub、Mul、Minimum、Rsqrt、ResizeNearestNeighbor、ComposedBN、Const、Reshape、MatMul、AddN、FIFOQueueV2、QueueDequeueManyV2、Mean、DecodeWav、AudioSpectrogram、Mfcc、LSTM、RNN、GRU、ExpandDims、BiasAdd、Placeholder、StridedSlice、Pad、ArgMax       
-* [Tensorflow-Lite](https://github.com/OAID/Tengine/blob/master/serializer/tf_lite/tf_lite_serializer.cpp)          
-    CONV_2D、AVERAGE_POOL_2D、MAX_POOL_2D、DEPTHWISE_CONV_2D、RESHAPE、SQUEEZE、CONCATENATION、LOGISTIC、SOFTMAX、ADD、TFLite_Detection_PostProcess            
-* [MXNet](https://github.com/OAID/Tengine/blob/master/serializer/mxnet/mxnet_serializer.cpp)       
-    Convolution、Pooling、SoftmaxOuput、Concat、BatchNorm、Dropout、Activation、minusscalar、mulscalar、elemwise_add、LeakyReLU、FullyConnected、Reshape、SwapAxis、add_n、clip、RNN、transpose        
-* [ONNX](https://github.com/OAID/Tengine/blob/master/serializer/onnx/onnx_serializer.cpp)      
-    Conv、Relu、MaxPool、GlobalAveragePool、AveragePool、Concat、Dropout、Softmax、BatchNromalization、Add、Flatten、Gemm    
-* GPU计算使用的ACL目前仅支持Input、BN、Concat、Convolution、Dropout、Eltwise、FC、Pooling、ReLu、ReLu6、Resize。   
+* [Caffe](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/caffe/caffe_serializer.cpp)       
+    Data、Input、Convolution、Deconvolution、Pooling、Eltwise、Softmax、Normalize、Slice、SoftmaxWithLoss、ReLU、PReLU、InnerProduct、Split、Concat、Dropout、Accuracy、BatchNorm、Scale、LRN、Permute、Flatten、PriorBox、Reshape、DetectionOuput、RPN、ROIPooling、Reorg、Region、Resize、Sigmoid、TanH、Upsample、Power、ReLU6、DepthwiseConvolution、ConvolutionDepthwise、Clip、Tile、ShuffleChannel、Crop、AbsVal、Interp、ELU       
+* [darknet](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/darknet/darknet_serializer.cpp)    
+    convolutional、shortcut、yolo、route、upsample、maxpool、reorg、region     
+* [Tensorflow](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/tensorflow/tf_serializer.cpp)          
+    Identity、Squeeze、AvgPool、MaxPool、Conv2D、DepthwiseConv2dNative、FusedBatchNorm、Relu6、Relu、Softmax、ConcatV2、Add、Sub、Mul、Minimum、Rsqrt、ResizeNearestNeighbor、ComposedBN、Const、Reshape、MatMul、AddN、FIFOQueueV2、QueueDequeueManyV2、Mean、DecodeWav、AudioSpectrogram、Mfcc、LSTM、RNN、GRU、ExpandDims、BiasAdd、Placeholder、StridedSlice、Pad、ArgMax、ArgMin、TopKV2、ReverseV2、Conv2DBackpropInput、SpaceToBatchND、BatchToSpaceND、ResizeBilinear       
+* [Tensorflow-Lite](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/tf_lite/tf_lite_serializer.cpp)          
+    CONV_2D、AVERAGE_POOL_2D、MAX_POOL_2D、DEPTHWISE_CONV_2D、RESHAPE、SQUEEZE、CONCATENATION、LOGISTIC、SOFTMAX、ADD、TFLite_Detection_PostProcess、L2_NORMALIZATION、L2_POOL_2D、ELU、RELU_N1_TO_1、STRIDED_SLICE、LOG_SOFTMAX、RESIZE_NEAREST_NEIGHBOR            
+* [MXNet](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/mxnet/mxnet_serializer.cpp)       
+    Convolution、Pooling、SoftmaxOuput、Concat、BatchNorm、Dropout、Activation、minusscalar、mulscalar、elemwise_add、LeakyReLU、FullyConnected、Reshape、SwapAxis、add_n、clip、RNN、transpose、UpSampling、Crop、Copy、Flatten        
+* [ONNX](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/onnx/onnx_serializer.cpp)      
+    Conv、Relu、MaxPool、GlobalAveragePool、AveragePool、Concat、Dropout、Softmax、BatchNromalization、Add、Flatten、Gemm、
+HardSwish、Elu、PRelu、Upsample    
+* GPU计算使用的ACL目前仅支持Input、BatchNormalization、Concat、Convolution、Dropout、Eltwise、FullyConnected、Pooling、ReLu、ReLu6、Resize、Scale。   
 
 推荐使用[netron](https://lutzroeder.github.io/netron/)可视化网络。
     
