@@ -42,7 +42,7 @@ tengine通过环境变量TENGINE_CPU_LIST 来设置cpu核心。
 #### 11. 执行程序时报错 *The input file specified is using deprecated params: xxx. Please upgrade the input file by using caffe tools(upgrade_net_proto_text/upgrade_net_proto_binary).*？         
 Tengine对caffe只支持新的input格式，解决方法：       
 1. 调用caffe的工具 **upgrade_net_proto_text/upgrade_net_proto_binary** 对prototxt进行升级；       
-2. 手动修改prototxt文件，将        
+2. 或手动修改prototxt文件，将        
    ```
    input: "data"
    input_shape {
