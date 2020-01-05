@@ -18,5 +18,5 @@ HardSwish、Elu、PRelu、Upsample
     
 **使用PyTorch或Gluon模型：**     
 * **PyTorch**用户可以将导出[onnx](https://pytorch.org/docs/stable/onnx.html)模型，或使用转换工具（如[PytorchToCaffe](https://github.com/xxradon/PytorchToCaffe)转换成caffe模型）来使用Tengine。    
-* **MXNet-Gluon**用户可以导出[onnx](http://mxnet.incubator.apache.org/versions/master/api/python/contrib/onnx.html)或[MXNet-Module](https://mxnet.incubator.apache.org/versions/master/tutorials/gluon/save_load_params.html#saving-model-parameters-and-architecture-to-file)模型，或使用转换工具（如[GluonConverter](https://github.com/hey-yahei/GluonConverter)转换成caffe模型）来使用Tengine。     
+* **MXNet-Gluon**用户可以导出[onnx](http://mxnet.incubator.apache.org/versions/master/api/python/contrib/onnx.html)或[MXNet-Module](https://mxnet.incubator.apache.org/versions/master/tutorials/gluon/save_load_params.html#saving-model-parameters-and-architecture-to-file)模型，或使用转换工具来使用Tengine。     
 * 第三方转换工具（如PytorchToCaffe）的转换结果不一定可靠，建议转换后用Caffe加载转换后的模型，验证转换前后模型的输出是否一致
