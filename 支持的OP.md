@@ -1,7 +1,7 @@
 * [Caffe](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/caffe/caffe_serializer.cpp)       
     Data、Input、Convolution、Deconvolution、Pooling、Eltwise、Softmax、Normalize、Slice、SoftmaxWithLoss、ReLU、PReLU、InnerProduct、Split、Concat、Dropout、Accuracy、BatchNorm、Scale、LRN、Permute、Flatten、PriorBox、Reshape、DetectionOuput、RPN、ROIPooling、Reorg、Region、Resize、Sigmoid、TanH、Upsample、Power、ReLU6、DepthwiseConvolution、ConvolutionDepthwise、Clip、Tile、ShuffleChannel、Crop、AbsVal、Interp、ELU       
-* [darknet](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/darknet/darknet_serializer.cpp)    
-    convolutional、shortcut、yolo、route、upsample、maxpool、reorg、region     
+<!--* [darknet](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/darknet/darknet_serializer.cpp)    
+    convolutional、shortcut、yolo、route、upsample、maxpool、reorg、region     -->
 * [Tensorflow](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/tensorflow/tf_serializer.cpp)          
     Identity、Squeeze、AvgPool、MaxPool、Conv2D、DepthwiseConv2dNative、FusedBatchNorm、Relu6、Relu、Softmax、ConcatV2、Add、Sub、Mul、Minimum、Rsqrt、ResizeNearestNeighbor、ComposedBN、Const、Reshape、MatMul、AddN、FIFOQueueV2、QueueDequeueManyV2、Mean、DecodeWav、AudioSpectrogram、Mfcc、LSTM、RNN、GRU、ExpandDims、BiasAdd、Placeholder、StridedSlice、Pad、ArgMax、ArgMin、TopKV2、ReverseV2、Conv2DBackpropInput、SpaceToBatchND、BatchToSpaceND、ResizeBilinear       
 * [Tensorflow-Lite](https://github.com/OAID/tengine-module/blob/master/plugin/serializer/tf_lite/tf_lite_serializer.cpp)          
