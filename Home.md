@@ -10,7 +10,7 @@ Tengine兼容多种操作系统和深度学习算法，以AI推理框架为基�
 
 本文档将分别在x86 Linux和arm64 Linux平台，以分类模型（Tensorflow mobilenet模型）为例，带你快速上手Tengine。
 
-## Linux X86平台编译
+## Linux x86平台编译
 
 1. 下载代码
 
