@@ -15,7 +15,7 @@ git clone https://github.com/OAID/tengine/
 
 当前目录出现Tengine文件夹时，表示代码下载成功。
 
- ![](https://github.com/shi050013/picture/blob/master/WeChat%20Image_20200311102813.png)
+![](https://github.com/shi050013/picture/blob/master/WeChat%20Image_20200311102813.png)
 
 2. 安装所需工具和依赖库
 
@@ -48,7 +48,10 @@ bash linux_build.sh defaultconfig/x86_linux_native.config 8
 
 ![](https://github.com/shi050013/picture/blob/master/Tengine编译成功.png)
 
-## Linux arm64平台编译
+
+## arm64 Linux 平台编译
+
+arm64 Linux编译方式与x86平台类似
 
 1. 下载代码
 
@@ -73,12 +76,14 @@ bash linux_build.sh defaultconfig/arm64_linux_native.config 8
 
 3. 检验编译是否成功
 
-编译完成后，在build目录下如果有libtengine.so文件，说明编译成功。
+编译完成后，在build目录下如果有libtengine.so和libhclcpu.so文件，说明编译成功。
 
 ## 转换模型
 我们提供模型转换工具convert_model_to_tm，方便你将Tensorflow/Caffe/MxNet/ONNX等框架模型转换成Tengine模型格式。
-
 [获取convert_model_to_tm](https://github.com/OAID/Tengine/releases)
+也可以使用我们预先转换好的模型文件，你可以在这里找到他们
+https://pan.baidu.com/s/1Ar9334MPeIV1eq4pM1eI-Q#list/path=%2FTengine_models%2FTengine_tmfiles
+（Password ：hhgc）
 
 使用convert_model_to_tm将mobilenet.pb模型转换成Tengine模型非常简单，执行以下命令:
 
@@ -94,6 +99,8 @@ bash linux_build.sh defaultconfig/arm64_linux_native.config 8
 -o：转换后Tengine模型路径
 
 需要注意的是，convert_model_to_tm是在Linux x86平台运行。
+
+当拿到Tengine模型文件如Mobilenet.tmfile之后，就可以用Tengine在各种平台上愉快的进行应用开发了。
 
 ## 常用API介绍
 Tengine核心API如下：
@@ -382,4 +389,5 @@ make -j4 && make install
 ALL TEST DONE
 ```
 
-可以看出，我们已经成功的分类出测试图片是虎猫了，不过由于该模型没有经过更好的训练，识别出的精度不是很高。
+可以看出，我们已经成功的分类出测试图片是虎猫了，该模型为开源Mobilenet模型，看起来top5的准确率为77.4%。
+到这里最基本的上手指北已经完成，剩下的小伙伴们可以自行探索，我们也会不定期更新各种教程范例给大家~
