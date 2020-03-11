@@ -1,7 +1,7 @@
 
 # Tengine快速上手指南
 
-Tengine是一个优秀的轻量级深度神经网络推理引擎。兼容多种操作系统和深度学习算法，以AI推理框架为基础的AIoT开发套件。
+Tengine是一个优秀的轻量级端侧/嵌入式环境深度神经网络推理引擎。兼容多种操作系统和深度学习算法，以AI推理框架为基础的AIoT开发套件。
 
 本文档将分别在x86 Linux和arm64 Linux平台，以分类模型（Tensorflow mobilenet模型）为例，带你快速上手Tengine。
 
@@ -14,14 +14,24 @@ git clone https://github.com/OAID/tengine/
 ```
 
 当前目录出现Tengine文件夹时，表示代码下载成功。
- 
+
+ ![](https://github.com/shi050013/picture/blob/master/WeChat%20Image_20200311102813.png)
+
 2. 安装所需工具和依赖库
 
+在开始编译Tengine之前，你需要确认你已经安装了cmake，g++，如果没有，你可以通过如下指令安装：
+
 ```
-sudo apt install cmake g++ libopenblas-dev
+sudo apt install cmake g++ 
+```
+执行以上命令安装途中没有出现错误信息，即表示安装成功。
+
+
+Tengine针对arm平台进行了很多深度优化，在x86平台如果需要更快的推理速度，建议安装OpenBlas，可以通过如下指令安装：
+```
+sudo apt install libopenblas-dev
 ```
 
-执行以上命令安装途中没有出现错误信息，即表示安装成功。
 
 2. 进入tengine目录，执行编译脚本
 
@@ -36,6 +46,7 @@ bash linux_build.sh defaultconfig/x86_linux_native.config 8
 
 编译完成后，在build目录下如果有libtengine.so和libhclcpu.so文件，说明编译成功。
 
+![](https://github.com/shi050013/picture/blob/master/Tengine编译成功.png)
 
 ## Linux arm64平台编译
 
