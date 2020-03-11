@@ -1,12 +1,7 @@
-1. [GPU CPU异构调度跑MobilenetSSD](https://github.com/OAID/Tengine/wiki/GPU-CPU%E5%BC%82%E6%9E%84%E8%B0%83%E5%BA%A6%E8%B7%91MobilenetSSD)
-2. [如何安装protobuf-3.0.0?](https://github.com/OAID/Tengine/wiki/%E5%A6%82%E4%BD%95%E5%AE%89%E8%A3%85-protobuf-3.0.0%EF%BC%9F)
-3. [支持的板子](https://github.com/OAID/Tengine/wiki/%E6%94%AF%E6%8C%81%E7%9A%84%E6%9D%BF%E5%AD%90)
 
 # Tengine快速上手指南
 
-Tengine是一个优秀的轻量级深度神经网络推理引擎。
-
-Tengine兼容多种操作系统和深度学习算法，以AI推理框架为基础的AIoT开发套件。
+Tengine是一个优秀的轻量级深度神经网络推理引擎。兼容多种操作系统和深度学习算法，以AI推理框架为基础的AIoT开发套件。
 
 本文档将分别在x86 Linux和arm64 Linux平台，以分类模型（Tensorflow mobilenet模型）为例，带你快速上手Tengine。
 
@@ -19,7 +14,7 @@ git clone https://github.com/OAID/tengine/
 ```
 
 当前目录出现Tengine文件夹时，表示代码下载成功。
-
+ 
 2. 安装所需工具和依赖库
 
 ```
