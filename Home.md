@@ -7,7 +7,7 @@ Tengine是一个优秀的轻量级端侧/嵌入式环境深度神经网络推理
 ### 下载代码
 
 ```
-git clone https://github.com/OAID/tengine/
+$ git clone https://github.com/OAID/tengine/
 ```
 
 当前目录出现Tengine文件夹时，表示代码下载成功。
