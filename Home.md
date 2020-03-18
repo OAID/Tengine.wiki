@@ -1,6 +1,6 @@
 # Tengine快速上手指南
 
-Tengine是一个优秀的轻量级端侧/嵌入式环境深度神经网络推理引擎。兼容多种操作系统和深度学习算法，以AI推理框架为基础的AIoT开发套件。本文档将分别在x86 Linux和arm64 Linux平台，以分类模型（Tensorflow mobilenet模型）为例，带你快速上手Tengine。
+Tengine是一个优秀的轻量级端侧/嵌入式环境深度神经网络推理引擎。兼容多种操作系统和深度学习算法，以AI推理框架为基础的AIoT开发套件。本文档将分别在x86 Linux和Arm64 Linux平台，以分类模型（TensorFlow MobileNetv1模型）为例，带你快速上手Tengine。
 
 ## Linux x86 平台编译
 
