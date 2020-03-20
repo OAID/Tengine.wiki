@@ -331,7 +331,7 @@ install/
 将测试图片和分类标签文件放在指定目录下，运行即可：
 
 ```
-$ ./classification -m /path/to/mobilenet.tmfile -l /path/to/labels.txt -i /path/to/img.jpg -g 224,224 -s 0.017 -w 104.007,116.669,122.679"
+$ ./classification -m /path/to/mobilenet.tmfile -l /path/to/labels.txt -i /path/to/img.jpg -g 224,224 -s 0.017 -w 104.007,116.669,122.679
 
 --------------------------------------
 0.3465 - "tiger cat"
