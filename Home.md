@@ -19,13 +19,16 @@ $ git clone https://github.com/OAID/tengine/
 在开始编译Tengine之前，你需要确认你已经安装了cmake，g++，如果没有，你可以通过如下指令安装：
 
 ```
-$ sudo apt install cmake g++ 
+$ sudo apt install cmake g++
 ```
 ### 进入tengine目录，执行编译脚本
 
 ```
 $ cd /path/to/Tengine
-$ ./linux_build.sh default_config/x86_linux_native.config
+$ mkdir build
+$ cd build
+$ cmake -DCMAKE_TOOLCHAIN_FILE=../toolchains/x86.gcc.toolchain.cmake ..
+$ make –j4 && make install
 ```
 
 编译完成后，在build目录下如果有libtengine.so文件，说明编译成功。
@@ -51,7 +54,10 @@ $ sudo apt install cmake g++
 
 ```
 $ cd /path/to/Tengine
-$ ./linux_build.sh default_config/arm64_linux_native.config
+$ mkdir build
+$ cd build
+$ cmake -DCMAKE_TOOLCHAIN_FILE=../toolchains/arm64.native.gcc.toolchain.cmake ..
+$ make –j4 && make install
 ```
 编译完成后，在build目录下如果有libtengine.so文件，说明编译成功。
 
