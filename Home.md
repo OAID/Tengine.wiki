@@ -313,61 +313,26 @@ int main(int argc, char* argv[])
 
 ### 编译
 
-这里，我们给出CMake编译脚本样例(CMakeLists.txt)：
+默认配置已实现自动编译examples中的demo程序，存放在./install/examples/目录下。
 
 ```
-set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/../install" CACHE PATH "Installation Directory")
-message(STATUS "CMAKE_INSTALL_PREFIX = ${CMAKE_INSTALL_PREFIX}")
-
-cmake_minimum_required(VERSION 2.8)
-project(example)
-
-add_definitions(-Wno-unused-command-line-argument)
-add_definitions(-Wall)
-add_definitions(-fPIC)
-add_definitions(-g)
-add_definitions(-O3)
-add_definitions(-funroll-loops)
-add_definitions(-Wno-overloaded-virtual)
-add_definitions(-Wno-deprecated-register)
-add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-std=c++11>)
-
-include_directories(${TENGINE_INCLUDE})
-set(TENGINE_LIBRARY ${TENGINE_LIB}/libtengine.so ${TENGINE_LIB}/libhclcpu.so)
-
-set( CODE_SRCS mobilenet_demo.cpp)
-set( BIN_EXE Classify )
-
-add_executable(${BIN_EXE} ${CODE_SRCS})
-target_link_libraries(${BIN_EXE} ${TENGINE_LIBRARY} -ldl)
-
-install(TARGETS ${BIN_EXE} DESTINATION example)
+install/
+├── benchmark
+│   ├── bench_mobilenet
+│   └── bench_sqz
+├── examples
+│   ├── classification
+│   ├── mobilenet_ssd
+│   └── synset_words.txt
 ```
-
-编译linux_build.sh脚本：
-```
-#/bin/bash
-TENGINE_PATH=/home/jx/workspace/Tengine/
-
-mkdir build
-cd build
-
-cmake   -DTENGINE_INCLUDE=${TENGINE_PATH}install/include \
-        -DTENGINE_LIB=${TENGINE_PATH}install/lib \
-        -DCMAKE_C_COMPILER=${TOOL_CHAIN_PREFIX}gcc \
-        -DCMAKE_CXX_COMPILER=${TOOL_CHAIN_PREFIX}g++ \
-        ..
-
-make -j4 && make install
-```
-
-这里只要设置好正确的TENGINE_PATH即可。
 
 ### 运行结果
 
-将测试图片和分类标签文件放在指定目录下，直接执行./linux_build.sh脚本即可在build目录下生成测试文件Clasify，直接执行该可执行程序即可执行分类任务，输出如下：
+将测试图片和分类标签文件放在指定目录下，运行即可：
 
 ```
+$ ./classification -m /path/to/mobilenet.tmfile -l /path/to/labels.txt -i /path/to/img.jpg -g 224,224 -s 0.017 -w 104.007,116.669,122.679"
+
 --------------------------------------
 0.3465 - "tiger cat"
 0.1609 - "tabby"
