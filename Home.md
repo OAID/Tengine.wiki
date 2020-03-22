@@ -112,7 +112,10 @@ $ ./install/tool/convert_model_to_tm -f caffe -p models/sqz.prototxt -m models/s
 $ ./install/tool/convert_model_to_tm -f tensorflow -m models/squeezenet.pb -o models/squeezenet_tf.tmfile
 ```
 
-需要注意的是，convert_model_to_tm只能在Linux x86平台上运行。
+需要注意的是，convert_model_to_tm只能在Linux x86平台上编译或运行，同时编译的时候依赖protobuf第三库(>= 3.0)，需要提前安装
+```
+$ sudo apt-get install libprotobuf-dev protobuf-compiler
+```
 
 当拿到Tengine模型文件如Mobilenet.tmfile之后，就可以用Tengine在各种平台上愉快的进行应用开发了。
 
