@@ -65,9 +65,21 @@ $ make –j4 && make install
 
 ### 二进制工具
 
-我们提供模型转换工具convert_model_to_tm，方便您将Tensorflow/Caffe/MxNet/ONNX等框架模型转换成Tengine模型格式tmfile：
+1. 我们提供模型转换工具convert_model_to_tm，方便您将Tensorflow/Caffe/MxNet/ONNX等框架模型转换成Tengine模型格式tmfile：
 
 [convert_model_to_tm](https://github.com/OAID/Tengine/releases)
+
+2. 若采用源码编译，编译完成后该工具的存放路径在
+
+```
+$ tree install/
+install/
+├── benchmark
+│   ├── bench_mobilenet
+│   └── bench_sqz
+├── convert_tools
+│   └── convert_model_to_tm (here!)
+```
 
 ### 模型仓库
 
@@ -85,9 +97,19 @@ $ ./convert_model_to_tm -f tensorflow -m ./mobilenet.pb -o ./mobilenet_tf.tmfile
 其中：
 
 ```
--f：模型框架类型，这里我们使用的是tensorflow mobilenet模型，因此设置该参数为tensorflow
+$ ./install/convert_tools/convert_model_to_tm -h
+
+[Usage]: ./install/convert_tools/convert_model_to_tm [-h] [-f file_format] [-p proto_file] [-m model_file] [-o output_tmfile]
+
+-f：模型框架类型[caffe、caffe_single、onnx、mxnet、tensorflow、darknet、tflite]，当输入只有一个模型文件时，不需要指定“-p”选项，只指定“-m”选项即可。这里我们使用的是tensorflow mobilenet模型，因此设置该参数为tensorflow
 -m：源模型路径
 -o：转换后Tengine模型路径
+
+// 转换Caffe Model
+$ ./install/tool/convert_model_to_tm -f caffe -p models/sqz.prototxt -m models/squeezenet_v1.1.caffemodel -o models/squeezenet.tmfile 
+
+// 转换TensorFlow Model
+$ ./install/tool/convert_model_to_tm -f tensorflow -m models/squeezenet.pb -o models/squeezenet_tf.tmfile
 ```
 
 需要注意的是，convert_model_to_tm只能在Linux x86平台上运行。
