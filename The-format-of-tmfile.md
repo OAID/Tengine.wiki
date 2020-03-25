@@ -2,9 +2,11 @@
 
 ## Model Structure
 
-header ->  table  -> graph   -> vector -> node   -> op -> type/parameters/input_tensor/output_tensor
-​					   		   			  -> vector -> tensor -> dimension/layout/buffer_id 
-​			                      			  -> vector -> buffer  -> size/data
+```shell
+header -> table -> graph -> vector -> node -> op -> type/parameters/input_tensor/output_tensor
+                         -> vector -> tensor -> dimension/layout/buffer_id 
+                         -> vector -> buffer -> size/data
+```
 
 ## Graph
 
