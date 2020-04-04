@@ -1,4 +1,6 @@
-本章节以EAIDK610(RK3399)开发板为例，介绍如何板上编译、运行Tengine的相关功能。
+# Tengine使用教程
+
+本章节以EAIDK610(RK3399)为例，介绍如何使用Tengine的相关功能。
 
 ## 编译&执行分类程序
 
@@ -241,16 +243,155 @@ total accumulated time: 4083162 us. roughly [40031] us per run
 
   各层排序为各层的耗时占比从高到低排序
 
+## 调用GPU
 
+### 编译Tengine With ACL
 
+Tengine是通过调用Arm Compute Library（ACL）进行GPU加速。
 
+还是以EAIDK610为例，介绍如何编译ACL，以及Tengine。
 
+其他平台的ACL编译请参考[ACL官方文档](https://github.com/ARM-software/ComputeLibrary)
 
+* **编译ACL**
 
+  由于EAIDK610 内存和性能有限，因此ACL编译在服务器上试用交叉编译完成
 
+  ```bash
+  git clone https://github.com/ARM-software/ComputeLibrary.git
+  git checkout v19.02
+  cd ComputeLibrary
+  scons Werror=1 -j8 debug=0 asserts=1 neon=0 opencl=1 embed_kernels=1 os=linux arch=arm64-v8a
+  ```
 
+  **注：**此处使用的交叉编译工具链是`g++-8-aarch64-linux-gnu`,可以通过`apt-get`进行安装
 
+* **编译Tengine**
 
+  此处也是有交叉编译的方式编译Tengine。
 
+  ```bash
+  git clone https://github.com/OAID/Tengine.git
+  cd Tengine
+  mkdir build
+  cd build
+  #注意此处ACL_ROOT的值需要根据自己的实际路径进行设置
+  cmake -DCMAKE_TOOLCHAIN_FILE=../toolchains/aarch64-linux-gnu.toolchain.cmake -DCONFIG_ACL_OPENCL=ON -DACL_ROOT=/home/zjm/ComputeLibrary/ ..
+  make -j4;make install
+  ```
 
+### 使用GPU推理mobilenetssd模型
 
+上步编译成功后，测试程序(源码见：`Tengine/tests/src/tm_mssd.cpp`)与Tengine相关的链接库都会copy到`install`目录。把`install`目录copy到EAIDK610上，并把测试程序`tm_mssd`所需的[模型](https://pan.baidu.com/s/1Ar9334MPeIV1eq4pM1eI-Q#list/path=%2FTengine_models%2Fdetection%2Fmobilenet_ssd)(密码：hhgc)和测试图片上传到EAIDK610.
+
+```bash
+scp -r Tengine/install openailab@10.11.5.55:/home/openailab
+scp Tengine/tests/images/ssd_dog.jpg openailab@10.11.5.55:/home/openailab/install/tests/bin
+```
+
+执行测试程序：
+
+```bash
+#指定Tengine库的路径，此处以自己的实际路径为主
+export LD_LIBRARY_PATH=/home/openailab/install/lib/
+cd /home/openailab/install/tests/bin
+./tm_mssd -m mssd.tmfile -i ssd_dog.jpg -d acl_opencl
+```
+
+测试结果如下：
+
+```bash
+Repeat 100 times, avg time per run is 229.487 ms
+max time is 235.99 ms, min time is 224.604 ms
+detect result num: 3 
+dog	:100%
+BOX:( 138 , 209 ),( 324 , 541 )
+car	:100%
+BOX:( 467 , 72 ),( 687 , 171 )
+bicycle	:100%
+BOX:( 107 , 141 ),( 574 , 415 )
+
+#注：可以使用export REPEAT_COUNT=100 来指定重复推理次数
+```
+
+### 设置GPU FP16模式
+
+GPU支持用float16的数据格式进行推理计算, 可以加速GPU的推理性能，可通过环境变量进行设置，命令如下：
+
+```bash
+export ACL_FP16=1
+```
+
+还是以上边的mssd测试程序为例，我们使用FP16模式进行推理，测试结果如下：
+
+```bash
+Repeat 100 times, avg time per run is 95.939 ms
+max time is 105.883 ms, min time is 93.338 ms
+detect result num: 3 
+dog	:100%
+BOX:( 139 , 209 ),( 324 , 541 )
+car	:100%
+BOX:( 467 , 71 ),( 687 , 171 )
+bicycle	:100%
+BOX:( 106 , 141 ),( 574 , 416 )
+```
+
+从平均推理时间可以看出，GPU使用了FP16模式之后速度还是有提升的。
+
+### CPU/GPU异构计算
+
+Tengine的GPU/CPU异构调度的原理是:根据算子对计算图（Graph）进行切分，切分的子图（SubGraph）再通过调度器分配给相应的device。由于GPU的编程较复杂，我们优先支持神经网络中的常用算子(例如:CONV,POOL,FC等)，而对于某些网络中特有的算子（例如检测网络SSD中的PRIORBOX等），我们将这些算子分配给CPU进行计算。
+
+Tengine中算子计算调用CPU/GPU是内部自动分配的，无须用户指定。用户只需开启GPU模式配置设备`acl_opencl`即可。
+
+接下来我们介绍如何通过CPU和GPU的异构调度，加速模型的推理时间。
+
+* 设置CPU和GPU的频率
+
+```bash
+sudo su
+echo "performance" > /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor
+echo "performance" >/sys/devices/platform/ff9a0000.gpu/devfreq/ff9a0000.gpu/governor
+su openailab
+```
+
+此时查看一下CPU3的`scaling_governor`和GPU 的频率
+
+```bash
+[openailab@localhost bin]$ cat /sys/devices/system/cpu/cpu3/cpufreq/scaling_governor
+performance
+[openailab@localhost bin]$ cat /sys/devices/platform/ff9a0000.gpu/devfreq/ff9a0000.gpu/cur_freq
+800000000
+```
+
+此时可以看到CPU3的`scaling_governor`已经变成了`performance `模式，GPU的频率为800000000
+
+执行之前我们再设置几个环境变量：
+
+```bash
+export GPU_CONCAT=0 #禁用GPU运行concat,避免CPU和GPU之间频繁的数据传输
+export ACL_FP16=1  #启用GPUFP16模式
+export ACL_NHWC=1   #设置ACL的数据排布格式
+export TENGINE_CPU_LIST=3 #指定Tengine使用CPU3，单核A53
+export REPEAT_COUNT=100 #指定Tengine推理重复次数
+export LD_LIBRARY_PATH=/home/openailab/install/lib/ #指定Tengine库的路径
+```
+
+再次执行测试程序,打印信息如下：
+
+```bash
+ENV SET: [3]
+ACL Graph Initialized
+--------------------------------------
+Repeat 100 times, avg time per run is 95.898 ms
+max time is 105.969 ms, min time is 90.838 ms
+detect result num: 3 
+dog	:100%
+BOX:( 138 , 209 ),( 324 , 541 )
+car	:100%
+BOX:( 467 , 72 ),( 687 , 171 )
+bicycle	:100%
+BOX:( 106 , 141 ),( 574 , 415 )
+```
+
+最后我们可以看出通过异构计算等操作，mobilenetssd模型在GPU上的推理性能得到了大大的提升。
