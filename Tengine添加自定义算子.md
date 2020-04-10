@@ -1,8 +1,10 @@
 在端侧使用Tengine部署模型时，经常会遇到模型中有Tengine不支持的算子问题，有的可以使用相应的算子替换，但是有的无法解决，需要在Tengine中添加自定义算子。
 
-本教程介绍如何在Tengine源码中自己添加不支持的算子。使用的Tengine版本为master分支（`commitid:8687070`）,使用的模型是onnx模型，[模型下载地址]()
+本教程介绍如何在Tengine源码中自己添加不支持的算子。使用的Tengine版本为master分支（`commitid:8687070`）,使用的模型是onnx模型，[模型下载地址](https://pan.baidu.com/s/19ynmrXfyafjXG43AGjc2eA)（密码：3wic）
 
-**注：**本模型已经使用[onnx-simplifier](https://github.com/daquexian/onnx-simplifier)简化
+源模型地址参考GitHub:https://github.com/TreB1eN/InsightFace_Pytorch
+
+注：本模型已经使用[onnx-simplifier](https://github.com/daquexian/onnx-simplifier)简化
 
 onnx 模型算子定义和实现可以参考[onnx文档](https://github.com/onnx/onnx/blob/master/docs/Operators.md)
 
