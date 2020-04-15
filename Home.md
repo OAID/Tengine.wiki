@@ -24,7 +24,7 @@ $ cd /path/to/Tengine
 $ mkdir build
 $ cd build
 $ cmake -DCMAKE_TOOLCHAIN_FILE=../toolchains/x86.gcc.toolchain.cmake ..
-$ make –j4 && make install
+$ make -j4 && make install
 ```
 
 编译完成后，在build目录下如果有libtengine.so文件，说明编译成功。
@@ -56,7 +56,7 @@ $ cd /path/to/Tengine
 $ mkdir build
 $ cd build
 $ cmake -DCMAKE_TOOLCHAIN_FILE=../toolchains/arm64.native.gcc.toolchain.cmake ..
-$ make –j4 && make install
+$ make -j4 && make install
 ```
 编译完成后，在build目录下如果有libtengine.so文件，说明编译成功。
 
