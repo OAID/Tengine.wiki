@@ -43,8 +43,8 @@ Header is on the head of tmfile. It shows the version of this model and the root
 | Header               | size    | type         | description                        |
 | -------------------- | ------- | ------------ | ---------------------------------- |
 | main version         | 2 Bytes | uint16_t     | The main version of the model.     |
-| sub version          | 2 Bytes | uint16_t     | The sub version of the model.      |
-| compile version      | 2 Bytes | uint16_t     | The compiler version of the model. |
+| sub version          | 2 Bytes | uint16_t     | The sub version of the model (default 0).      |
+| compile version      | 2 Bytes | uint16_t     | The compiler version of the model (default 0). |
 | offset to root table | 4 Bytes | tm_uoffset_t | The address of the root table.     |
 
 ### Tables
@@ -101,8 +101,8 @@ Header is on the head of tmfile. It shows the version of this model and the root
 
 | operator                      | size    | type         | description                               |
 | ----------------------------- | ------- | ------------ | ----------------------------------------- |
-| operator version              | 4 Bytes | uint32_t     | The tensor id.                            |
-| operator type                 | 4 Bytes | uint32_t     | The buffer of this tensor.                |
+| operator version              | 4 Bytes | uint32_t     | The operator version.                            |
+| operator type                 | 4 Bytes | uint32_t     | The type of this operator.                |
 | offset to the table of params | 4 Bytes | tm_uoffset_t | The offset to the table of this operator. |
 
   ⑥quantization parameters -- 12 Bytes
