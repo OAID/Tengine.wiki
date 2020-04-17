@@ -294,10 +294,10 @@ int main(int argc, char* argv[])
 
 ### 编译
 
-默认配置已实现自动编译examples中的demo程序，存放在./install/examples/目录下。
+build.sh编译脚本默认配置已实现自动编译examples中的demo程序，以x86平台为例，demo存放在./build-linux-x86/install/examples/目录下。
 
-```
-install/
+```bash
+./build-linux-x86/install/
 ├── benchmark
 │   ├── bench_mobilenet
 │   └── bench_sqz
@@ -311,7 +311,9 @@ install/
 
 将测试图片和分类标签文件放在指定目录下，运行即可：
 
-```
+```bash
+export LD_LIBRARY_PATH=./build-linux-x86/install/lib
+cd ./build-linux-x86/install/examples/
 $ ./classification -m /path/to/mobilenet.tmfile -l /path/to/labels.txt -i /path/to/img.jpg -g 224,224 -s 0.017 -w 104.007,116.669,122.679
 
 --------------------------------------
