@@ -35,7 +35,7 @@ qtang@tengine-train:~/github/Tengine/build$ ls
 benchmark  CMakeCache.txt  CMakeFiles  cmake_install.cmake  examples  libtengine.so  Makefile  tests
 ```
 
-## Compile Tengine on Arm 64
+## Compile Tengine on Arm64
 
 Compilation method is similar to x86 
 
